@@ -3,8 +3,8 @@
   "description": "Fertility, births, deaths, net migration, migrant stocks, UN projections to 2100 (medium and constant-fertility scenarios) and a population-decline risk score for every country. Static files, no key, CORS open, refreshed weekly.",
   "apiVersion": "v1",
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-23T18:26:17Z",
-  "contentHash": "3499a2781b546875ed29c13e3500c1e6d083e0144b0e371ebfcc0429306c8b02",
+  "generatedAt": "2026-11-30T19:28:47Z",
+  "contentHash": "6f38c60edba5158ab5dc84d06623dc13f4536c5091adb7626c9fec6212870cba",
   "baseUrl": "https://fertility-tracker-live.vercel.app/api/v1/",
   "latestEstimateYear": 2023,
   "replacementTfr": 2.1,
@@ -262,7 +262,7 @@
       "homepage": "https://github.com/RostyslavDzhohola/fertility-tracker/blob/main/docs/METHODOLOGY.md#how-sure-is-each-number",
       "license": "UN: CC BY 3.0 IGO; Eurostat: CC BY 4.0",
       "citation": "United Nations, DESA, Population Division (2024). World Population Prospects 2024: Data Sources; United Nations Statistics Division, Population and Vital Statistics Report; Eurostat",
-      "vintage": "2026-11-19",
+      "vintage": "2026-11-26",
       "nextUpdate": null,
       "coverage": "confidence, forecastRange and crossChecks in countries/{ISO3}.json; confidence (overall level) in countries.json",
       "datasets": [
@@ -327,7 +327,7 @@
           "title": "Eurostat demo_gind: population on 1 January",
           "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&lang=EN&indic_de=JAN&sinceTimePeriod=2023",
           "status": "ok",
-          "lastUpdated": "2026-10-27",
+          "lastUpdated": "2026-11-26",
           "page": "https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=en"
         },
         {
@@ -335,7 +335,7 @@
           "title": "Eurostat migr_pop3ctb: population on 1 January born abroad",
           "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_pop3ctb?format=JSON&lang=EN&c_birth=FOR&age=TOTAL&sex=T&unit=NR&sinceTimePeriod=2023",
           "status": "ok",
-          "lastUpdated": "2026-11-19",
+          "lastUpdated": "2026-11-26",
           "page": "https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table?lang=en"
         }
       ]
