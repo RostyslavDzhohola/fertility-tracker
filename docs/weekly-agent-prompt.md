@@ -153,7 +153,7 @@ gh pr create -R RostyslavDzhohola/fertility-tracker --base main --head "weekly/$
 PR body: one line per handled issue, `Fixes #n` when the PR fully resolves it and `Refs #n` when it doesn't;
 the tests you ran and their results; the items you left for Ros and why. Paraphrase emailed points anonymously.
 
-Ask Codex (`gpt-6.1-sol`, `"serviceTier": "default"`) for a code review of the PR. Hand it the PR number and the
+Ask Codex (`gpt-6.2-sol`, `"serviceTier": "default"`) for a code review of the PR. Hand it the PR number and the
 diff, not your conclusions. Fix every blocking finding, push, and ask again when the fix was more than trivial.
 
 **Done when** the final head commit has a review with no blocking findings.
