@@ -13,7 +13,7 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { launchChrome } from "./chrome.mjs";
+import { launchChrome, stopChrome } from "./chrome.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(here, "../../public");
@@ -123,7 +123,7 @@ try {
   try {
     ws?.close();
   } catch {}
-  chrome?.kill();
+  await stopChrome(chrome);
   server.close();
   if (profile) await rm(profile, { recursive: true, force: true }).catch(() => {});
 }

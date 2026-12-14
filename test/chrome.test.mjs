@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { launchChrome } from "../scripts/og/chrome.mjs";
+import { launchChrome, stopChrome } from "../scripts/og/chrome.mjs";
 
 const WS_URL = "ws://127.0.0.1:1/devtools/browser/x";
 
@@ -37,7 +37,7 @@ const alive = (pid) => {
 test("launchChrome retries a Chrome that prints nothing and kills the hung one", async (t) => {
   const fake = await fakeChrome(t, `[ "$N" -ge 2 ] && echo "DevTools listening on ${WS_URL}" >&2\nexec sleep 30`);
   const { chrome, wsUrl, profile } = await launchChrome({ bin: fake.bin, timeoutMs: 300, makeProfile: fake.makeProfile });
-  t.after(() => chrome.kill("SIGKILL"));
+  t.after(() => stopChrome(chrome));
   assert.equal(wsUrl, WS_URL);
   const pids = await fake.pids();
   assert.equal(pids.length, 2);
@@ -65,4 +65,17 @@ test("launchChrome gives up with a timeout when Chrome never prints the URL", as
   const pids = await fake.pids();
   assert.equal(pids.length, 3);
   assert.ok(pids.every((pid) => !alive(pid)), "no fake Chrome is left running");
+});
+
+test("launchChrome also kills the helpers of a hung Chrome that ignores SIGTERM", async (t) => {
+  const fake = await fakeChrome(t, `trap '' TERM\nsleep 30 &\necho $! >> "$DIR/helpers"\nwait`);
+  await assert.rejects(launchChrome({ bin: fake.bin, timeoutMs: 300, attempts: 1, makeProfile: fake.makeProfile }), /timed out/);
+  const helpers = (await readFile(path.join(path.dirname(fake.bin), "helpers"), "utf8")).trim().split("\n").map(Number);
+  assert.equal(helpers.length, 1);
+  assert.ok([...(await fake.pids()), ...helpers].every((pid) => !alive(pid)), "Chrome and its helper are gone");
+});
+
+test("launchChrome reports an exit as an exit even when a helper holds stderr open past the timeout", async (t) => {
+  const fake = await fakeChrome(t, `sleep 5 &\nsleep 0.1\nexit 3`);
+  await assert.rejects(launchChrome({ bin: fake.bin, timeoutMs: 300, attempts: 1, makeProfile: fake.makeProfile }), /exited before printing it \(code 3\)/);
 });
