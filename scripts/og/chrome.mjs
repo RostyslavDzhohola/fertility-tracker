@@ -31,28 +31,35 @@ function waitForUrl(chrome, timeoutMs) {
   return new Promise((resolve) => {
     let stderr = "";
     let settled = false;
+    let drain;
     const done = (result) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      clearTimeout(drain);
+      chrome.off("error", onError);
+      chrome.off("exit", onExit);
       resolve({ stderr, ...result });
     };
     const timer = setTimeout(() => done({ reason: `timed out after ${timeoutMs} ms` }), timeoutMs);
-    chrome.once("error", (err) => done({ reason: `could not be started (${err.message})` }));
-    chrome.once("exit", (code, signal) => {
+    const onError = (err) => done({ reason: `could not be started (${err.message})` });
+    const onExit = (code, signal) => {
       const result = { reason: `exited before printing it (${signal ? `signal ${signal}` : `code ${code}`})` };
       // The exit is the answer now: the start timer must not overwrite it while the last of stderr arrives.
       clearTimeout(timer);
       if (chrome.stderr.readableEnded) return done(result);
-      setTimeout(() => done(result), 500);
+      drain = setTimeout(() => done(result), 500);
       chrome.stderr.once("end", () => done(result));
-    });
+    };
+    chrome.once("error", onError);
+    chrome.once("exit", onExit);
     // Keeps draining stderr after the URL is found, so Chrome never blocks on a full pipe.
     chrome.stderr.on("data", (d) => {
       if (settled) return;
       stderr += d;
-      const m = /DevTools listening on (ws:\/\/\S+)/.exec(stderr);
-      if (m) done({ wsUrl: m[1] });
+      // The URL counts only once its line is complete and while Chrome is still running.
+      const m = /DevTools listening on (ws:\/\/\S+)\s/.exec(stderr);
+      if (m && chrome.exitCode === null && chrome.signalCode === null) done({ wsUrl: m[1] });
     });
   });
 }

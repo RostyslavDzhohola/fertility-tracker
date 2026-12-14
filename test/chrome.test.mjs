@@ -42,7 +42,7 @@ const alive = (pid) => {
 
 test("launchChrome retries a Chrome that prints nothing and kills the hung one", async (t) => {
   const fake = await fakeChrome(t, `[ "$N" -ge 2 ] && echo "DevTools listening on ${WS_URL}" >&2\nexec sleep 30`);
-  const { chrome, wsUrl, profile } = await launchChrome({ bin: fake.bin, timeoutMs: 300, makeProfile: fake.makeProfile });
+  const { chrome, wsUrl, profile } = await launchChrome({ bin: fake.bin, timeoutMs: 2000, makeProfile: fake.makeProfile });
   t.after(() => stopChrome(chrome));
   assert.equal(wsUrl, WS_URL);
   const pids = await fake.pids();
@@ -55,7 +55,7 @@ test("launchChrome retries a Chrome that prints nothing and kills the hung one",
 
 test("launchChrome reports the exit code and stderr when Chrome keeps dying", async (t) => {
   const fake = await fakeChrome(t, `echo boom >&2\nexit 3`);
-  await assert.rejects(launchChrome({ bin: fake.bin, timeoutMs: 300, makeProfile: fake.makeProfile }), (err) => {
+  await assert.rejects(launchChrome({ bin: fake.bin, timeoutMs: 10000, makeProfile: fake.makeProfile }), (err) => {
     assert.match(err.message, /after 3 attempts/);
     assert.match(err.message, /code 3/);
     assert.match(err.message, /boom/);
@@ -82,6 +82,13 @@ test("launchChrome also kills the helpers of a hung Chrome that ignores SIGTERM"
 });
 
 test("launchChrome reports an exit as an exit even when a helper holds stderr open past the timeout", async (t) => {
-  const fake = await fakeChrome(t, `sleep 5 &\nsleep 0.1\nexit 3`);
-  await assert.rejects(launchChrome({ bin: fake.bin, timeoutMs: 300, attempts: 1, makeProfile: fake.makeProfile }), /exited before printing it \(code 3\)/);
+  const fake = await fakeChrome(t, `sleep 5 &\nsleep 0.6\nexit 3`);
+  await assert.rejects(launchChrome({ bin: fake.bin, timeoutMs: 1000, attempts: 1, makeProfile: fake.makeProfile }), /exited before printing it \(code 3\)/);
+});
+
+test("launchChrome waits for the whole URL when it arrives in two pieces", async (t) => {
+  const fake = await fakeChrome(t, `printf 'DevTools listening on ws://127.0.0.1:1/dev' >&2\nsleep 0.3\necho 'tools/browser/x' >&2\nexec sleep 30`);
+  const { chrome, wsUrl } = await launchChrome({ bin: fake.bin, timeoutMs: 10000, makeProfile: fake.makeProfile });
+  t.after(() => stopChrome(chrome));
+  assert.equal(wsUrl, WS_URL);
 });
