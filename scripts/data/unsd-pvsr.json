@@ -7,16 +7,16 @@
       "2": {
         "title": "Population, latest available census and estimates (2024 - 2025)",
         "url": "https://unstats.un.org/unsd/demographic-social/products/vitstats/seratab2.pdf",
-        "lastUpdated": "2026-11-13",
-        "sha256": "568fbf174012284983ab38241096333e2b78fdb403d99d9cdb9e76f76e65756b",
-        "bytes": 121254
+        "lastUpdated": "2026-12-07",
+        "sha256": "26c1f5b0fd7886d24a50df4df5f8a51c362f5cfa117693ca122919e856ee9747",
+        "bytes": 121166
       },
       "3": {
         "title": "Live births, deaths, and infant deaths, latest available year (2011 - 2025)",
         "url": "https://unstats.un.org/unsd/demographic-social/products/vitstats/seratab3.pdf",
-        "lastUpdated": "2026-11-13",
-        "sha256": "64e83c95d5fcb99f1972c26a74dbda43898fdecfa6dfac5ebbd4a58ddb4b9777",
-        "bytes": 117547
+        "lastUpdated": "2026-12-07",
+        "sha256": "aaee9f665a281723645de4357d6f16adfb339dc7cd10623709a2fb110a5f32bf",
+        "bytes": 117431
       }
     },
     "codes": {
@@ -37,7 +37,7 @@
       "+": "Events are counted when registered, not when they occurred."
     },
     "extractedBy": "scripts/extract/unsd_pvsr.py",
-    "extracted": "2026-11-16"
+    "extracted": "2026-12-14"
   },
   "places": {
     "ABW": {
@@ -4318,21 +4318,21 @@
         "notes": []
       },
       "births": {
-        "year": 2024,
+        "year": 2025,
         "code": "C",
         "byRegistration": false,
-        "number": 36723,
-        "rate": 4.9,
+        "number": 31053,
+        "rate": 4.1,
         "provisional": false,
         "incompleteRegisters": false,
         "notes": []
       },
       "deaths": {
-        "year": 2024,
+        "year": 2025,
         "code": "C",
         "byRegistration": false,
-        "number": 52393,
-        "rate": 7.0,
+        "number": 51452,
+        "rate": 6.9,
         "provisional": false,
         "incompleteRegisters": false,
         "notes": []
@@ -12386,6 +12386,14 @@
           "unsd": 3237,
           "wpp": 4068,
           "diffPct": -20.4
+        },
+        {
+          "iso3": "HKG",
+          "year": 2025,
+          "code": "C",
+          "unsd": 31053,
+          "wpp": 38963,
+          "diffPct": -20.3
         },
         {
           "iso3": "JAM",

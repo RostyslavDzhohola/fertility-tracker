@@ -1643,7 +1643,10 @@ test("how sure is this: a newer official figure far from the UN's says so; match
     assert.equal(r.word, "Official figure differs");
     assert.equal(r.verdict, "un-higher");
     assert.match(r.first, /The country's own estimate for mid-2025 is 108 million people.*the UN's is 9\.7% higher/);
-    assert.match(r.first, /UN Statistics Division \(national statistics offices\), as of 5 Oct 2026/);
+    // The date is the edition of the UN report the data was built from, so it moves with each re-extraction.
+    const egy = JSON.parse(await readFile(path.join(publicDir, "api/v1/countries/EGY.json"), "utf8"));
+    const { fmtDate } = await import("../../public/js/logic.js");
+    assert.ok(r.first.includes(`UN Statistics Division (national statistics offices), as of ${fmtDate(egy.crossChecks[0].asOf)}`), r.first);
   } finally {
     await page.close();
   }
