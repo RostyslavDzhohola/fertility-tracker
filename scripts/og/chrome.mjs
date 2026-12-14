@@ -67,7 +67,7 @@ function signalGroup(chrome, signal) {
 }
 
 // SIGTERM to Chrome and its helpers, then SIGKILL for whatever is left once Chrome exits or a second passes.
-// A Chrome that has already exited only has helpers left, and those are killed at once.
+// Resolves when Chrome itself is gone. A Chrome that has already exited only has helpers left, killed at once.
 export function stopChrome(chrome) {
   if (!chrome?.pid) return Promise.resolve();
   if (chrome.exitCode !== null || chrome.signalCode !== null) {
@@ -75,14 +75,12 @@ export function stopChrome(chrome) {
     return Promise.resolve();
   }
   return new Promise((resolve) => {
-    const finish = () => {
+    const force = setTimeout(() => signalGroup(chrome, "SIGKILL"), 1000);
+    chrome.once("exit", () => {
       clearTimeout(force);
-      chrome.off("exit", finish);
       signalGroup(chrome, "SIGKILL");
       resolve();
-    };
-    const force = setTimeout(finish, 1000);
-    chrome.once("exit", finish);
+    });
     signalGroup(chrome, "SIGTERM");
   });
 }

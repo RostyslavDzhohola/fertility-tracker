@@ -25,6 +25,12 @@ async function fakeChrome(t, body) {
   return { bin, makeProfile, profiles, pids };
 }
 
+// A killed helper takes a moment to leave the process table, so wait briefly before calling it alive.
+const gone = async (pids) => {
+  for (let i = 0; i < 40 && pids.some(alive); i++) await new Promise((r) => setTimeout(r, 50));
+  return pids.every((pid) => !alive(pid));
+};
+
 const alive = (pid) => {
   try {
     process.kill(pid, 0);
@@ -41,7 +47,7 @@ test("launchChrome retries a Chrome that prints nothing and kills the hung one",
   assert.equal(wsUrl, WS_URL);
   const pids = await fake.pids();
   assert.equal(pids.length, 2);
-  assert.equal(alive(pids[0]), false, "the first, silent Chrome is killed");
+  assert.ok(await gone([pids[0]]), "the first, silent Chrome is killed");
   assert.equal(alive(pids[1]), true);
   assert.equal(profile, fake.profiles[1]);
   assert.equal(existsSync(fake.profiles[0]), false, "the failed attempt's profile is removed");
@@ -64,7 +70,7 @@ test("launchChrome gives up with a timeout when Chrome never prints the URL", as
   await assert.rejects(launchChrome({ bin: fake.bin, timeoutMs: 300, makeProfile: fake.makeProfile }), /timed out after 300 ms/);
   const pids = await fake.pids();
   assert.equal(pids.length, 3);
-  assert.ok(pids.every((pid) => !alive(pid)), "no fake Chrome is left running");
+  assert.ok(await gone(pids), "no fake Chrome is left running");
 });
 
 test("launchChrome also kills the helpers of a hung Chrome that ignores SIGTERM", async (t) => {
@@ -72,7 +78,7 @@ test("launchChrome also kills the helpers of a hung Chrome that ignores SIGTERM"
   await assert.rejects(launchChrome({ bin: fake.bin, timeoutMs: 300, attempts: 1, makeProfile: fake.makeProfile }), /timed out/);
   const helpers = (await readFile(path.join(path.dirname(fake.bin), "helpers"), "utf8")).trim().split("\n").map(Number);
   assert.equal(helpers.length, 1);
-  assert.ok([...(await fake.pids()), ...helpers].every((pid) => !alive(pid)), "Chrome and its helper are gone");
+  assert.ok(await gone([...(await fake.pids()), ...helpers]), "Chrome and its helper are gone");
 });
 
 test("launchChrome reports an exit as an exit even when a helper holds stderr open past the timeout", async (t) => {
