@@ -3,8 +3,8 @@
   "description": "Fertility, births, deaths, net migration, migrant stocks, UN projections to 2100 (medium and constant-fertility scenarios) and a population-decline risk score for every country. Static files, no key, CORS open, refreshed weekly.",
   "apiVersion": "v1",
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-30T19:28:47Z",
-  "contentHash": "6f38c60edba5158ab5dc84d06623dc13f4536c5091adb7626c9fec6212870cba",
+  "generatedAt": "2026-12-14T16:01:35Z",
+  "contentHash": "63fb9fa69753078651abe275cadfe71715e12445b215024cf3eddeb20b32a10f",
   "baseUrl": "https://fertility-tracker-live.vercel.app/api/v1/",
   "latestEstimateYear": 2023,
   "replacementTfr": 2.1,
@@ -262,7 +262,7 @@
       "homepage": "https://github.com/RostyslavDzhohola/fertility-tracker/blob/main/docs/METHODOLOGY.md#how-sure-is-each-number",
       "license": "UN: CC BY 3.0 IGO; Eurostat: CC BY 4.0",
       "citation": "United Nations, DESA, Population Division (2024). World Population Prospects 2024: Data Sources; United Nations Statistics Division, Population and Vital Statistics Report; Eurostat",
-      "vintage": "2026-11-26",
+      "vintage": "2026-12-10",
       "nextUpdate": null,
       "coverage": "confidence, forecastRange and crossChecks in countries/{ISO3}.json; confidence (overall level) in countries.json",
       "datasets": [
@@ -295,7 +295,7 @@
               "sha256": "64e83c95d5fcb99f1972c26a74dbda43898fdecfa6dfac5ebbd4a58ddb4b9777"
             }
           },
-          "current": true
+          "current": false
         },
         {
           "id": "crossChecks",
@@ -335,7 +335,7 @@
           "title": "Eurostat migr_pop3ctb: population on 1 January born abroad",
           "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_pop3ctb?format=JSON&lang=EN&c_birth=FOR&age=TOTAL&sex=T&unit=NR&sinceTimePeriod=2023",
           "status": "ok",
-          "lastUpdated": "2026-11-26",
+          "lastUpdated": "2026-12-10",
           "page": "https://ec.europa.eu/eurostat/databrowser/view/migr_pop3ctb/default/table?lang=en"
         }
       ]
@@ -413,7 +413,8 @@
     "projection.change2050Pct / change2100Pct are relative to projection.basePopulation in projection.baseYear (UN WPP, latest estimate year), not to the headline population (often a newer World Bank figure).",
     "Taiwan and 20 small territories are not in the World Bank database: their figures come from UN sources only, their region is borrowed from a neighbour, and incomeGroup is null.",
     "Places with fewer than 100,000 people are scored where possible but not ranked: small numbers make rates noisy.",
-    "confidence (countries/{ISO3}.json) says how sure each place's numbers are: when it was last counted, whether births and deaths are registered, how its migrants were counted, and how wide the UN's own forecast range is. Levels follow confidenceRules in index.json. crossChecks compare UN figures with newer national ones: within 2% they \"match\". Automatic checks cover Eurostat countries and what national offices report to the UN Statistics Division; hand-checked notes cover the places listed in scripts/data/crosschecks.json."
+    "confidence (countries/{ISO3}.json) says how sure each place's numbers are: when it was last counted, whether births and deaths are registered, how its migrants were counted, and how wide the UN's own forecast range is. Levels follow confidenceRules in index.json. crossChecks compare UN figures with newer national ones: within 2% they \"match\". Automatic checks cover Eurostat countries and what national offices report to the UN Statistics Division; hand-checked notes cover the places listed in scripts/data/crosschecks.json.",
+    "A new edition of Population and Vital Statistics Report, tables 2 and 3 (latest census, official estimate, registered births and deaths) is online; scripts/data/unsd-pvsr.json still holds the previous one until it is extracted again (scripts/extract/README.md)."
   ],
   "confidenceRules": {
     "levels": [
