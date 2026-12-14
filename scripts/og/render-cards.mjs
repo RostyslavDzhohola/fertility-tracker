@@ -13,7 +13,7 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { spawn } from "node:child_process";
+import { launchChrome } from "./chrome.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(here, "../../public");
@@ -45,26 +45,21 @@ if (!chromeBin) {
 }
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
-const profile = await mkdtemp(path.join(tmpdir(), "ft-cards-"));
-const args = ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"];
+const args = ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check", "--remote-debugging-port=0"];
 if (process.getuid?.() === 0) args.unshift("--no-sandbox");
-const chrome = spawn(chromeBin, args, { stdio: ["ignore", "ignore", "pipe"] });
 
-let ws;
+let chrome, profile, ws;
 let exitCode = 0;
 try {
-  const wsUrl = await new Promise((resolve, reject) => {
-    let buf = "";
-    const timer = setTimeout(() => reject(new Error("Chrome did not print a DevTools URL")), 20000);
-    chrome.stderr.on("data", (d) => {
-      buf += d;
-      const m = /DevTools listening on (ws:\/\/\S+)/.exec(buf);
-      if (m) {
-        clearTimeout(timer);
-        resolve(m[1]);
-      }
-    });
-  });
+  let wsUrl;
+  ({ chrome, wsUrl, profile } = await launchChrome({
+    bin: chromeBin,
+    args,
+    timeoutMs: 20000,
+    attempts: 3,
+    makeProfile: () => mkdtemp(path.join(tmpdir(), "ft-cards-")),
+    onRetry: (attempt, reason) => console.error(`render-cards: Chrome launch attempt ${attempt} failed (${reason}); retrying with a fresh profile`),
+  }));
   ws = new WebSocket(wsUrl);
   await new Promise((r, j) => {
     ws.onopen = r;
@@ -128,8 +123,8 @@ try {
   try {
     ws?.close();
   } catch {}
-  chrome.kill();
+  chrome?.kill();
   server.close();
-  await rm(profile, { recursive: true, force: true }).catch(() => {});
+  if (profile) await rm(profile, { recursive: true, force: true }).catch(() => {});
 }
 process.exit(exitCode);
