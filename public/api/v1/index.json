@@ -3,8 +3,8 @@
   "description": "Fertility, births, deaths, net migration, migrant stocks, UN projections to 2100 (medium and constant-fertility scenarios) and a population-decline risk score for every country. Static files, no key, CORS open, refreshed weekly.",
   "apiVersion": "v1",
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-14T16:23:11Z",
-  "contentHash": "36ee5287d86260d64779068d2cf9a06671f60e812c73cc930592ea15badf4381",
+  "generatedAt": "2026-12-18T20:47:16Z",
+  "contentHash": "2b41da295666293be5cbf2b94f103033811ed3080b4c7d167c2065bae989b513",
   "baseUrl": "https://fertility-tracker-live.vercel.app/api/v1/",
   "latestEstimateYear": 2023,
   "replacementTfr": 2.1,
@@ -178,7 +178,7 @@
       "homepage": "https://data.worldbank.org/",
       "license": "CC BY 4.0",
       "citation": "World Bank, World Development Indicators",
-      "vintage": "2026-11-11",
+      "vintage": "2026-12-16",
       "nextUpdate": null,
       "coverage": "Latest reported year per country and indicator",
       "datasets": [
@@ -194,63 +194,63 @@
           "title": "Fertility rate, total (births per woman)",
           "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.TFRT.IN?format=json&per_page=20000&mrnev=1",
           "status": "ok",
-          "lastUpdated": "2026-11-11"
+          "lastUpdated": "2026-12-16"
         },
         {
           "id": "SP.POP.TOTL",
           "title": "Population, total",
           "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&mrnev=1",
           "status": "ok",
-          "lastUpdated": "2026-11-11"
+          "lastUpdated": "2026-12-16"
         },
         {
           "id": "SP.DYN.CBRT.IN",
           "title": "Birth rate, crude (per 1,000 people)",
           "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.CBRT.IN?format=json&per_page=20000&mrnev=1",
           "status": "ok",
-          "lastUpdated": "2026-11-11"
+          "lastUpdated": "2026-12-16"
         },
         {
           "id": "SP.DYN.CDRT.IN",
           "title": "Death rate, crude (per 1,000 people)",
           "url": "https://api.worldbank.org/v2/country/all/indicator/SP.DYN.CDRT.IN?format=json&per_page=20000&mrnev=1",
           "status": "ok",
-          "lastUpdated": "2026-11-11"
+          "lastUpdated": "2026-12-16"
         },
         {
           "id": "SM.POP.NETM",
           "title": "Net migration",
           "url": "https://api.worldbank.org/v2/country/all/indicator/SM.POP.NETM?format=json&per_page=20000&mrnev=1",
           "status": "ok",
-          "lastUpdated": "2026-11-11"
+          "lastUpdated": "2026-12-16"
         },
         {
           "id": "SP.POP.GROW",
           "title": "Population growth (annual %)",
           "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.GROW?format=json&per_page=20000&mrnev=1",
           "status": "ok",
-          "lastUpdated": "2026-11-11"
+          "lastUpdated": "2026-12-16"
         },
         {
           "id": "SP.POP.65UP.TO.ZS",
           "title": "Population ages 65 and above (% of total population)",
           "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.65UP.TO.ZS?format=json&per_page=20000&mrnev=1",
           "status": "ok",
-          "lastUpdated": "2026-11-11"
+          "lastUpdated": "2026-12-16"
         },
         {
           "id": "SM.POP.TOTL",
           "title": "International migrant stock, total",
           "url": "https://api.worldbank.org/v2/country/all/indicator/SM.POP.TOTL?format=json&per_page=20000&mrnev=1",
           "status": "ok",
-          "lastUpdated": "2026-11-11"
+          "lastUpdated": "2026-12-16"
         },
         {
           "id": "SM.POP.TOTL.ZS",
           "title": "International migrant stock (% of population)",
           "url": "https://api.worldbank.org/v2/country/all/indicator/SM.POP.TOTL.ZS?format=json&per_page=20000&mrnev=1",
           "status": "ok",
-          "lastUpdated": "2026-11-11"
+          "lastUpdated": "2026-12-16"
         }
       ]
     },
